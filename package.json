@@ -1,0 +1,83 @@
+{
+  "name": "lr1-cpu-monitor",
+  "productName": "CPU Monitor",
+  "version": "1.0.0",
+  "description": "Electron application for monitoring CPU and system memory parameters.",
+  "main": "src/main.js",
+  "author": "Student",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "build-installer": "electron-builder",
+    "lint": "echo \"No linting configured\""
+  },
+  "dependencies": {
+    "@electron/remote": "latest",
+    "electron-squirrel-startup": "latest",
+    "os-utils": "latest"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "latest",
+    "@electron-forge/maker-deb": "latest",
+    "@electron-forge/maker-rpm": "latest",
+    "@electron-forge/maker-squirrel": "latest",
+    "@electron-forge/maker-zip": "latest",
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {},
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "lr1_cpu_monitor"
+          }
+        },
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "name": "@electron-forge/maker-deb",
+          "config": {}
+        },
+        {
+          "name": "@electron-forge/maker-rpm",
+          "config": {}
+        }
+      ]
+    }
+  },
+  "build": {
+    "appId": "com.student.cpu-monitor",
+    "productName": "CPU Monitor",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "license.txt"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "uninstallDisplayName": "CPU Monitor",
+      "license": "license.txt",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "menuCategory": true,
+      "shortcutName": "CPU Monitor"
+    }
+  }
+}

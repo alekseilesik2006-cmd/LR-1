@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+  <title>CPU Monitor</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <section class="box">
+      <span class="label">CPU %</span>
+      <span id="cpu">-</span>
+    </section>
+
+    <section class="box">
+      <span class="label">Свободная память (%)</span>
+      <span id="mem">-</span>
+    </section>
+
+    <section class="box">
+      <span class="label">Всего оперативки (GB)</span>
+      <span id="total-mem">-</span>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
